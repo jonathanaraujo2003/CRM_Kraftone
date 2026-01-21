@@ -1,0 +1,438 @@
+/* src/index.css - VERSÃO FINAL E DEFINITIVA - TUDO PERFEITO */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-image: url('/plano_fundo.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1000px) {
+  body { background-image: url('/plano_fundo_mobile.png'); }
+}
+
+/* ====================== HOME - LOGO PEQUENA E BONITA (igual antes) ====================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: rgba(33, 3, 1, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo à esquerda, usuário à direita */
+}
+
+.header-logo {
+  margin: 0;
+}
+
+.header-logo-img {
+  height: 48px;
+  width: auto;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-profile:hover .logout-dropdown {
+  display: block !important;
+}
+
+.logout-dropdown {
+  transition: opacity 0.2s;
+}
+
+.logout-dropdown:hover {
+  background: #c90f02 !important; /* vermelho Kraftone no hover */
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #c90f02;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.greeting small { opacity: 0.8; font-size: 0.875rem; }
+.greeting strong { display: block; font-size: 1rem; text-transform: capitalize; }
+
+/* Botão Menu Mobile */
+.mobile-menu-btn {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  background: #c90f02;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.6rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(201,15,2,0.5);
+  transition: all 0.3s;
+  display: none; /* só aparece no mobile */
+}
+
+.mobile-menu-btn:hover {
+  background: #ed1405;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Mostra o botão só no celular */
+@media (max-width: 1024px) {
+  .mobile-menu-btn {
+    display: block !important;
+  }
+}
+
+/* Esconde o menu horizontal no celular */
+@media (max-width: 1024px) {
+  .top-nav { display: none !important; }
+}
+
+/* Sidebar Mobile - SEM LOGO NENHUMA */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  max-width: 85vw;
+  background: #210301;
+  z-index: 40;
+  padding: 5rem 1.5rem 2rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar img, .sidebar .header-logo { display: none !important; }
+
+.menu-item {
+  display: block;
+  padding: 1rem 1.2rem;
+  color: white;
+  text-decoration: none;
+  border-radius: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.menu-item:hover { background: #c90f02; transform: translateX(6px); }
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 35;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+.overlay.open { opacity: 1; visibility: visible; }
+
+/* Home content */
+.main-content { padding: 6rem 2rem 4rem; min-height: 100vh; }
+.page-title { font-size: 2.5rem; font-weight: 700; text-align: center; margin-bottom: 1rem; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+.subtitle { text-align: center; opacity: 0.9; font-size: 1.1rem; margin-bottom: 3rem; }
+
+.buttons-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  max-width: 420px;
+  margin: 2rem auto 0;
+  padding: 0 1rem;
+}
+.btn-primary.stacked {
+  width: 100%;
+  background: #c90f02;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1.2rem 2rem;
+  text-decoration: none;
+  border-radius: 50px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(201,15,2,0.4);
+  transition: all 0.3s ease;
+}
+.btn-primary.stacked:hover {
+  background: #ed1405;
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(201,15,2,0.5);
+}
+
+/* ====================== PÁGINAS INTERNAS (Contatos, etc) ====================== */
+.internal-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(33, 3, 1, 0.98);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.internal-header .header-content {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  min-height: 62px;
+  justify-content: space-between;
+}
+
+.internal-header .header-logo-img { height: 36px; }
+
+.internal-header .top-nav {
+  display: flex;
+  gap: 0.8rem;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.internal-header .nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: 12px;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+.internal-header .nav-link:hover { background: rgba(201,15,2,0.4); }
+.internal-header .nav-link.active { background: #c90f02; font-weight: 700; }
+
+.internal-header .user-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
+/* Botões internos */
+.internal-btn {
+  background: #c90f02;
+  color: white;
+  padding: 0.9rem 1.8rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 6px 20px rgba(201,15,2,0.4);
+  transition: all 0.3s;
+}
+.internal-btn:hover {
+  background: #ed1405;
+  transform: translateY(-3px);
+}
+
+/* Barra de ação */
+.internal-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+/* Barra de busca - ÍCONE DE LUPA REAL */
+.internal-search {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+}
+.internal-search input {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  border: 2px solid #c90f02;
+  border-radius: 12px;
+  background: white;
+  color: black;
+  font-size: 1rem;
+  outline: none;
+}
+.internal-search input:focus {
+  border-color: #c90f02;
+  box-shadow: 0 0 0 4px rgba(201,15,2,0.25);
+}
+.internal-search::before {
+  content: "🔍︎";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c90f02;
+  font-size: 1.4rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Tabela */
+.internal-table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  margin-bottom: 3rem;
+}
+.internal-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  color: black;
+}
+.internal-table th {
+  background: #444;
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.internal-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+.internal-table tr:nth-child(even) { background: #f9f9f9; }
+
+/* Coluna Ações - alinhada e sem quebra */
+.actions-cell {
+  text-align: center;
+  white-space: nowrap;
+  padding: 0.8rem 1rem !important;
+}
+.action-btn {
+  background: transparent;
+  border: 2px solid #c90f02;
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin: 0 6px;
+}
+.action-btn:hover {
+  background: #c90f02;
+}
+.action-btn img {
+  width: 18px;
+  height: 18px;
+}
+.action-btn:not(.aprovar):hover img {
+  filter: brightness(0) invert(1);
+}
+
+
+
+
+.action-btn.aprovar {
+  transition: all 0.3s;
+}
+.action-btn.aprovar:hover {
+  background-color: #00c853 !important;
+}
+
+.action-btn.aprovar:hover img {
+  filter: brightness(-5) invert(1) !important;
+}
+
+.action-btn.reprovar {
+  transition: all 0.3s ease;
+}
+.action-btn.reprovar:hover {
+  background-color: #d50000 !important;
+}
+
+.action-btn.analise {
+  transition: all 0.3s ease;
+}
+.action-btn.analise:hover {
+  background-color: #ff9100 !important;
+}
+
+
+
+
+
+.form-input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 2px solid #c90f02;
+  border-radius: 12px;
+  background: white;
+  color: black;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s;
+}
+
+
+.form-input:focus {
+  border-color: #c90f02;
+  box-shadow: 0 0 0 4px rgba(201, 15, 2, 0.25);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 2.5rem;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: slideDown 0.5s ease forwards;
+}
+.toast.success { background: #10b981; }
+@keyframes slideDown {
+  from { transform: translate(-50%, -100px); opacity: 0; }
+  to   { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* RESPONSIVO */
+@media (max-width: 1024px) {
+  .internal-header .top-nav { display: none; }
+  .internal-action-bar { flex-direction: column; align-items: stretch; }
+  .internal-search { width: 100%; }
+}
